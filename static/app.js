@@ -138,8 +138,10 @@ function fit() {
   if (!S.wf?.nodes.length) { S.view = { x: 80, y: r.height / 2 - NH, z: 1 }; return applyView(); }
   const xs = S.wf.nodes.map(n => n.x), ys = S.wf.nodes.map(n => n.y);
   const minX = Math.min(...xs), minY = Math.min(...ys), w = Math.max(...xs) + NW - minX, h = Math.max(...ys) + NH + 28 - minY;
-  const z = clamp(Math.min((r.width - 160) / w, (r.height - 160) / h), 0.3, 1);
-  S.view = { z, x: (r.width - w * z) / 2 - minX * z, y: (r.height - h * z) / 2 - minY * z };
+  const fitZ = Math.min((r.width - 160) / w, (r.height - 160) / h);
+  // Below 60% step labels are unreadable: show the start of a long flow at a readable size instead.
+  const z = clamp(fitZ, 0.6, 1);
+  S.view = { z, x: fitZ >= 0.6 ? (r.width - w * z) / 2 - minX * z : 48 - minX * z, y: (r.height - h * z) / 2 - minY * z };
   applyView();
 }
 function zoomAt(z, mx, my) {
