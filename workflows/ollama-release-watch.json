@@ -1,0 +1,96 @@
+{
+  "id": "ollama-release-watch",
+  "name": "New Ollama releases",
+  "active": false,
+  "nodes": [
+    {
+      "id": "t",
+      "type": "schedule",
+      "label": "Every hour",
+      "x": 40,
+      "y": 200,
+      "params": {
+        "every": 60
+      }
+    },
+    {
+      "id": "api",
+      "type": "http",
+      "label": "GitHub releases",
+      "x": 380,
+      "y": 200,
+      "params": {}
+    },
+    {
+      "id": "each",
+      "type": "split",
+      "label": "Each release",
+      "x": 720,
+      "y": 200,
+      "params": {
+        "path": "response.body"
+      }
+    },
+    {
+      "id": "new",
+      "type": "dedupe",
+      "label": "Only new ones",
+      "x": 1060,
+      "y": 200,
+      "params": {
+        "key": "{{ id }}"
+      }
+    },
+    {
+      "id": "pick",
+      "type": "set",
+      "label": "Pick fields",
+      "x": 1400,
+      "y": 200,
+      "params": {
+        "keep": false,
+        "fields": "version = {{ tag_name }}\nurl = {{ html_url }}\npublished = {{ published_at }}"
+      }
+    },
+    {
+      "id": "log",
+      "type": "write",
+      "label": "Log",
+      "x": 1740,
+      "y": 200,
+      "params": {
+        "filename": "ollama-releases.jsonl",
+        "format": "jsonl",
+        "append": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "t",
+      "port": "out",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "port": "out",
+      "to": "each"
+    },
+    {
+      "from": "each",
+      "port": "out",
+      "to": "new"
+    },
+    {
+      "from": "new",
+      "port": "out",
+      "to": "pick"
+    },
+    {
+      "from": "pick",
+      "port": "out",
+      "to": "log"
+    }
+  ],
+  "updated": "2026-11-28T17:10:04"
+}

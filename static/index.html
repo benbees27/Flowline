@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowline</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="8" height="6" rx="1.5"/><rect x="14" y="14" width="8" height="6" rx="1.5"/><path d="M10 7h2.5a2.5 2.5 0 0 1 2.5 2.5V14"/></svg>
+    Flowline
+  </div>
+  <button class="btn2 wide" id="newWf"></button>
+  <div class="side-label">Workflows</div>
+  <nav class="wflist" id="wfList" aria-label="Workflows"></nav>
+  <div class="side-foot" id="ollama"></div>
+</aside>
+<section class="main">
+  <header class="top">
+    <input id="wfName" class="name" aria-label="Workflow name" spellcheck="false">
+    <label class="switch" title="When on, schedules and webhooks run this workflow by themselves">
+      <input type="checkbox" id="active"><span class="track" aria-hidden="true"></span><span>Active</span></label>
+    <span class="runstate" id="runState" aria-live="polite"></span>
+    <button class="btn2" id="addStep"></button>
+    <button class="iconbtn" id="delWf" title="Delete workflow"></button>
+    <button class="btn" id="runBtn" title="Run (Ctrl+Enter)"></button>
+  </header>
+  <div class="work">
+    <div class="canvas" id="canvas">
+      <div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"></svg><div id="labels"></div><div id="nodes"></div></div>
+      <div class="hints"><span><kbd>Double-click</kbd> add a step</span><span><kbd>Drag</kbd> from a dot to connect</span><span><kbd>Del</kbd> remove</span></div>
+      <div class="zoombar">
+        <button class="iconbtn" id="zoomOut" title="Zoom out"></button><span class="num" id="zoomPct">100%</span>
+        <button class="iconbtn" id="zoomIn" title="Zoom in"></button><button class="iconbtn" id="zoomFit" title="Fit to screen (F)"></button>
+      </div>
+    </div>
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+</section>
+<div class="palette" id="palette" hidden role="dialog" aria-label="Add a step">
+  <div class="psearch"><span id="palIcon"></span><input id="palQ" placeholder="Search steps" spellcheck="false" aria-label="Search steps"></div>
+  <div class="plist" id="palList"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

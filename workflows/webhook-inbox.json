@@ -1,0 +1,82 @@
+{
+  "id": "webhook-inbox",
+  "name": "Webhook inbox",
+  "active": false,
+  "nodes": [
+    {
+      "id": "in",
+      "type": "webhook",
+      "label": "Incoming",
+      "x": 40,
+      "y": 220,
+      "params": {
+        "path": "inbox"
+      }
+    },
+    {
+      "id": "urgent",
+      "type": "if",
+      "label": "Urgent?",
+      "x": 380,
+      "y": 220,
+      "params": {}
+    },
+    {
+      "id": "stamp",
+      "type": "set",
+      "label": "Stamp it",
+      "x": 720,
+      "y": 120,
+      "params": {
+        "fields": "received = {{ $now }}"
+      }
+    },
+    {
+      "id": "u",
+      "type": "write",
+      "label": "Urgent log",
+      "x": 1060,
+      "y": 120,
+      "params": {
+        "filename": "urgent.jsonl",
+        "format": "jsonl",
+        "append": true
+      }
+    },
+    {
+      "id": "rest",
+      "type": "write",
+      "label": "Everything else",
+      "x": 720,
+      "y": 340,
+      "params": {
+        "filename": "inbox.jsonl",
+        "format": "jsonl",
+        "append": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "port": "out",
+      "to": "urgent"
+    },
+    {
+      "from": "urgent",
+      "port": "true",
+      "to": "stamp"
+    },
+    {
+      "from": "stamp",
+      "port": "out",
+      "to": "u"
+    },
+    {
+      "from": "urgent",
+      "port": "false",
+      "to": "rest"
+    }
+  ],
+  "updated": "2026-11-28T17:10:51"
+}

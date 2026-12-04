@@ -1,0 +1,80 @@
+{
+  "id": "hacker-news-digest",
+  "name": "Hacker News digest",
+  "active": false,
+  "nodes": [
+    {
+      "id": "t",
+      "type": "manual",
+      "label": "Manual trigger",
+      "x": 40,
+      "y": 200,
+      "params": {}
+    },
+    {
+      "id": "feed",
+      "type": "rss",
+      "label": "Front page",
+      "x": 380,
+      "y": 200,
+      "params": {
+        "url": "https://hnrss.org/frontpage?count=20"
+      }
+    },
+    {
+      "id": "lim",
+      "type": "limit",
+      "label": "Top 6",
+      "x": 720,
+      "y": 200,
+      "params": {
+        "count": 6
+      }
+    },
+    {
+      "id": "ai",
+      "type": "ollama",
+      "label": "One-line gist",
+      "x": 1060,
+      "y": 200,
+      "params": {
+        "prompt": "Explain in one plain sentence what this link is about. Don't start with 'This'.\n\nTitle: {{ title }}",
+        "field": "gist"
+      }
+    },
+    {
+      "id": "out",
+      "type": "write",
+      "label": "Save digest",
+      "x": 1400,
+      "y": 200,
+      "params": {
+        "filename": "hn-digest-{{ $today }}.md",
+        "template": "- [{{ title }}]({{ link }}): {{ gist }}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "t",
+      "port": "out",
+      "to": "feed"
+    },
+    {
+      "from": "feed",
+      "port": "out",
+      "to": "lim"
+    },
+    {
+      "from": "lim",
+      "port": "out",
+      "to": "ai"
+    },
+    {
+      "from": "ai",
+      "port": "out",
+      "to": "out"
+    }
+  ],
+  "updated": "2026-11-28T17:10:23"
+}
